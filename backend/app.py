@@ -89,12 +89,13 @@ from backend.runtime import (
 apply_runtime_flags_from_argv()
 
 logger = logging.getLogger(__name__)
-BACKEND_HOST = "127.0.0.1"
+BACKEND_HOST = os.environ.get("NOVEL_GENERATOR_BACKEND_HOST", "127.0.0.1")
 BACKEND_PORT = get_backend_port()
 FRONTEND_PORT = get_frontend_port()
 FRONTEND_ORIGINS = [
     f"http://127.0.0.1:{FRONTEND_PORT}",
     f"http://localhost:{FRONTEND_PORT}",
+    *[o.strip() for o in os.environ.get("NOVEL_GENERATOR_EXTRA_ORIGINS", "").split(",") if o.strip()],
 ]
 
 
